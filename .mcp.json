@@ -3,6 +3,10 @@
     "zilean": {
       "type": "http",
       "url": "${user_config.url}/mcp"
+    },
+    "zilean-docs": {
+      "type": "http",
+      "url": "https://zilean.dev/api/mcp"
     }
   }
 }

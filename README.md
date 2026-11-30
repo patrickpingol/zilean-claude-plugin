@@ -9,6 +9,12 @@ window: it pauses, then waits until no run is in flight.
 No token is stored anywhere. You enter the instance's base URL once,
 and a browser window opens for sign-in.
 
+The plugin also adds docs search through a second MCP server, `zilean-docs`.
+It is the public Docs MCP endpoint of the documentation site
+(`https://zilean.dev/api/mcp`, tools `list_pages`, `search` and `fetch`). It
+needs no sign-in and knows nothing about your instance. See
+[Docs MCP endpoint](https://zilean.dev/guides/docs-mcp-endpoint/).
+
 ## Requirements
 
 - Zilean 5.0.0 or later. Earlier releases do not let a signed-in connection
@@ -81,6 +87,10 @@ For deploy automation, sign in as a user whose role holds only
   If one points at the same endpoint, the plugin's server does not start and
   its commands cannot find their tools. Run `claude mcp remove zilean`, or
   remove the entry from your settings.
+- **Remove any manually added zilean-docs MCP server first.** The same URL
+  rule applies: a manual entry for `https://zilean.dev/api/mcp` wins over the
+  plugin's, so the plugin's `zilean-docs` server does not start. Run
+  `claude mcp remove zilean-docs`, or remove the entry from your settings.
 - **OAuth only.** This plugin does not use static MCP tokens. To connect with
   a token, follow [Issuing a token](https://zilean.dev/guides/mcp/#issuing-a-token)
   in the Zilean docs instead.
@@ -132,6 +142,8 @@ Not yet verified:
       maintenance skill raises no permission prompt while waiting (the live
       check had nothing running, so no wait happened).
 - [ ] The failure a user without `settings:pause` sees from `/zilean:pause`.
+- [ ] `/mcp` lists `zilean-docs`, which connects without sign-in and exposes
+      `list_pages`, `search` and `fetch`.
 
 ## License
 
